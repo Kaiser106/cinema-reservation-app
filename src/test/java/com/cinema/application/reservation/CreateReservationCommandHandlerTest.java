@@ -1,17 +1,16 @@
 package com.cinema.application.reservation;
 
-import com.cinema.application.common.BusinessException;
-import com.cinema.domain.repository.OutboxRepository;
-import com.cinema.domain.repository.ReservationRepository;
-import com.cinema.domain.repository.SeatAvailabilityRepository;
-import com.cinema.application.port.SessionReadRepository;
-import com.cinema.application.reservation.commands.CreateReservationCommand;
-import com.cinema.domain.common.Money;
-import com.cinema.domain.reservation.Reservation;
-import com.cinema.domain.session.Session;
+import com.cinema.application.features.reservation.commands.create.CreateReservationCommand;
+import com.cinema.application.features.reservation.commands.create.CreateReservationCommandHandler;
+import com.cinema.application.features.session.ports.SessionReadRepository;
+import com.cinema.application.shared.exception.BusinessException;
+import com.cinema.application.shared.ports.OutboxRepository;
+import com.cinema.domain.reservation.repository.ReservationRepository;
+import com.cinema.domain.reservation.repository.SeatAvailabilityRepository;
+import com.cinema.domain.session.model.Session;
+import com.cinema.domain.shared.vobj.Money;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -22,9 +21,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class CreateReservationCommandHandlerTest {
@@ -44,7 +46,7 @@ class CreateReservationCommandHandlerTest {
         UUID id = handler.handle(new CreateReservationCommand(UUID.randomUUID(), sessionId, List.of(1L, 2L)));
         assertNotNull(id);
 
-        verify(seatAvailabilityRepository).lockSessionAndSeats(eq(sessionId), eq(List.of(1L,2L)));
+        verify(seatAvailabilityRepository).lockSessionAndSeats(eq(sessionId), eq(List.of(1L, 2L)));
         verify(outboxRepository).storeAll(any());
     }
 

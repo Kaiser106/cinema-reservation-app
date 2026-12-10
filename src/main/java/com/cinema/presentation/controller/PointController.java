@@ -1,7 +1,7 @@
 package com.cinema.presentation.controller;
 
 import com.cinema.application.features.point.queries.get.GetUserPointsQueryHandler;
-import com.cinema.infrastructure.auth.SessionPrincipal;
+import com.cinema.infrastructure.security.SecurityUserDetails;
 import com.cinema.presentation.dto.response.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.core.Authentication;
@@ -22,7 +22,7 @@ public class PointController {
 
     @GetMapping
     public ApiResponse<Map<String, Integer>> points(Authentication auth, HttpServletRequest req) {
-        SessionPrincipal p = (SessionPrincipal) auth.getPrincipal();
+        SecurityUserDetails p = (SecurityUserDetails) auth.getPrincipal();
         return ApiResponse.ok(Map.of("points", getUserPointsQueryHandler.handle(p.userId())), req.getRequestURI());
     }
 }

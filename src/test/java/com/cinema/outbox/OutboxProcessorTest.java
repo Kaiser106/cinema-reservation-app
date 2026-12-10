@@ -1,12 +1,11 @@
 package com.cinema.outbox;
 
+import com.cinema.infrastructure.outbox.OutboxEventEntity;
+import com.cinema.infrastructure.outbox.OutboxEventJpaRepository;
 import com.cinema.infrastructure.outbox.OutboxEventProcessor;
 import com.cinema.infrastructure.outbox.OutboxProcessorJob;
-import com.cinema.infrastructure.persistence.postgres.entity.OutboxEventEntity;
-import com.cinema.infrastructure.persistence.postgres.repository.OutboxEventJpaRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -15,7 +14,10 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class OutboxProcessorTest {
@@ -23,7 +25,11 @@ class OutboxProcessorTest {
     @Mock OutboxEventProcessor processor;
     @Mock org.springframework.transaction.PlatformTransactionManager txManager;
     OutboxProcessorJob job;
-    @org.junit.jupiter.api.BeforeEach void init() { job = new OutboxProcessorJob(repo, processor, txManager); }
+
+    @org.junit.jupiter.api.BeforeEach
+    void init() {
+        job = new OutboxProcessorJob(repo, processor, txManager);
+    }
 
     @Test
     void shouldMarkProcessed() {

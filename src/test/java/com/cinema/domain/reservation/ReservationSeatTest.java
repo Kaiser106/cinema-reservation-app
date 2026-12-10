@@ -1,6 +1,7 @@
 package com.cinema.domain.reservation;
 
-import com.cinema.domain.common.Money;
+import com.cinema.domain.reservation.model.ReservationSeat;
+import com.cinema.domain.shared.vobj.Money;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;

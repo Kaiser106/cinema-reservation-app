@@ -1,6 +1,6 @@
 package com.cinema.infrastructure.logging.mongodb;
 
-import com.cinema.infrastructure.auth.SessionPrincipal;
+import com.cinema.infrastructure.security.SecurityUserDetails;
 import jakarta.servlet.http.HttpServletRequest;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -34,7 +34,7 @@ public class ApplicationLoggingAspect {
         doc.setOperation(pjp.getSignature().toShortString());
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth != null && auth.getPrincipal() instanceof SessionPrincipal principal) {
+        if (auth != null && auth.getPrincipal() instanceof SecurityUserDetails principal) {
             doc.setUserId(principal.userId().toString());
         }
 

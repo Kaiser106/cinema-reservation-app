@@ -11,7 +11,7 @@ import com.cinema.application.features.reservation.queries.get.GetReservationQue
 import com.cinema.application.features.reservation.queries.get.GetReservationQueryHandler;
 import com.cinema.application.features.reservation.queries.history.GetReservationHistoryQuery;
 import com.cinema.application.features.reservation.queries.history.GetReservationHistoryQueryHandler;
-import com.cinema.infrastructure.auth.SessionPrincipal;
+import com.cinema.infrastructure.security.SecurityUserDetails;
 import com.cinema.presentation.dto.request.reservation.CreateReservationRequest;
 import com.cinema.presentation.dto.response.ApiResponse;
 import com.cinema.presentation.dto.response.PageResponse;
@@ -46,14 +46,14 @@ public class ReservationController {
 
     @PostMapping
     public ApiResponse<Map<String, UUID>> create(@Valid @RequestBody CreateReservationRequest request, Authentication auth, HttpServletRequest req) {
-        SessionPrincipal p = (SessionPrincipal) auth.getPrincipal();
+        SecurityUserDetails p = (SecurityUserDetails) auth.getPrincipal();
         UUID id = createHandler.handle(new CreateReservationCommand(p.userId(), request.sessionId(), request.seatIds()));
         return ApiResponse.ok(Map.of("reservationId", id), req.getRequestURI());
     }
 
     @GetMapping("/{id}")
     public ApiResponse<ReservationDto> get(@PathVariable UUID id, Authentication auth, HttpServletRequest req) {
-        SessionPrincipal p = (SessionPrincipal) auth.getPrincipal();
+        SecurityUserDetails p = (SecurityUserDetails) auth.getPrincipal();
         return ApiResponse.ok(getReservationQueryHandler.handle(new GetReservationQuery(id, p.userId())), req.getRequestURI());
     }
 
@@ -62,20 +62,20 @@ public class ReservationController {
                                                         @RequestParam(defaultValue = "20") int size,
                                                         Authentication auth,
                                                         HttpServletRequest req) {
-        SessionPrincipal p = (SessionPrincipal) auth.getPrincipal();
+        SecurityUserDetails p = (SecurityUserDetails) auth.getPrincipal();
         return ApiResponse.ok(PageResponse.of(getReservationHistoryQueryHandler.handle(new GetReservationHistoryQuery(p.userId(), page, size))), req.getRequestURI());
     }
 
     @PostMapping("/{id}/confirm")
     public ApiResponse<Void> confirm(@PathVariable UUID id, Authentication auth, HttpServletRequest req) {
-        SessionPrincipal p = (SessionPrincipal) auth.getPrincipal();
+        SecurityUserDetails p = (SecurityUserDetails) auth.getPrincipal();
         confirmHandler.handle(new ConfirmReservationCommand(id, p.userId()));
         return ApiResponse.ok(null, req.getRequestURI());
     }
 
     @PostMapping("/{id}/cancel")
     public ApiResponse<Void> cancel(@PathVariable UUID id, @RequestParam(defaultValue = "user_request") String reason, Authentication auth, HttpServletRequest req) {
-        SessionPrincipal p = (SessionPrincipal) auth.getPrincipal();
+        SecurityUserDetails p = (SecurityUserDetails) auth.getPrincipal();
         cancelHandler.handle(new CancelReservationCommand(id, p.userId(), reason));
         return ApiResponse.ok(null, req.getRequestURI());
     }

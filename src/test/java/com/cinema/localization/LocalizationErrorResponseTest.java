@@ -1,18 +1,17 @@
 package com.cinema.localization;
 
-import com.cinema.application.auth.LoginUserCommandHandler;
-import com.cinema.application.auth.LogoutUserCommandHandler;
-import com.cinema.application.auth.RegisterUserCommandHandler;
-import com.cinema.infrastructure.localization.LocalizationService;
-import com.cinema.application.port.SessionAuthPort;
+import com.cinema.application.features.auth.commands.login.LoginUserCommandHandler;
+import com.cinema.application.features.auth.commands.register.RegisterUserCommandHandler;
 import com.cinema.infrastructure.config.MessageSourceConfig;
-import com.cinema.presentation.api.AuthController;
+import com.cinema.infrastructure.localization.LocalizationService;
+import com.cinema.presentation.controller.AuthController;
 import com.cinema.presentation.exception.GlobalExceptionHandler;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -28,10 +27,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class LocalizationErrorResponseTest {
     @Autowired MockMvc mockMvc;
 
-      RegisterUserCommandHandler registerUserCommandHandler;
-      LoginUserCommandHandler loginUserCommandHandler;
-      LogoutUserCommandHandler logoutUserCommandHandler;
-      SessionAuthPort sessionAuthPort;
+    @MockitoBean RegisterUserCommandHandler registerUserCommandHandler;
+    @MockitoBean LoginUserCommandHandler loginUserCommandHandler;
 
     @Test
     void shouldReturnTurkishValidationMessage() throws Exception {

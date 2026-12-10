@@ -1,6 +1,8 @@
 package com.cinema.domain.hall.model;
 
-public class Hall {
+import com.cinema.domain.shared.AggregateRoot;
+
+public class Hall extends AggregateRoot<Long> {
     private final Long id;
     private final String name;
     private final int rowCount;
@@ -10,6 +12,9 @@ public class Hall {
         this.name = name;
         this.rowCount = rowCount;
     }
+
+    @Override
+    public Long id() { return id; }
 
     public Long getId() { return id; }
     public String getName() { return name; }

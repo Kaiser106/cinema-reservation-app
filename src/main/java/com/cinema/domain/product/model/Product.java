@@ -1,8 +1,9 @@
 package com.cinema.domain.product.model;
 
+import com.cinema.domain.shared.AggregateRoot;
 import com.cinema.domain.shared.vobj.Money;
 
-public class Product {
+public class Product extends AggregateRoot<Long> {
     private final Long id;
     private final String name;
     private final Money price;
@@ -20,6 +21,9 @@ public class Product {
         if (stock < qty) throw new IllegalStateException("product.stock.insufficient");
         stock -= qty;
     }
+
+    @Override
+    public Long id() { return id; }
 
     public Long getId() { return id; }
     public String getName() { return name; }

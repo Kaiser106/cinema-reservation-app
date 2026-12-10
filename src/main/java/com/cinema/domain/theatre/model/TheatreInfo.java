@@ -1,8 +1,9 @@
 package com.cinema.domain.theatre.model;
 
+import com.cinema.domain.shared.AggregateRoot;
 import java.util.UUID;
 
-public class TheatreInfo {
+public class TheatreInfo extends AggregateRoot<UUID> {
     private final UUID id;
     private final String name;
     private final String address;
@@ -12,6 +13,9 @@ public class TheatreInfo {
         this.name = name;
         this.address = address;
     }
+
+    @Override
+    public UUID id() { return id; }
 
     public UUID getId() { return id; }
     public String getName() { return name; }

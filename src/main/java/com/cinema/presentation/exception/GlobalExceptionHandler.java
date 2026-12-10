@@ -56,4 +56,14 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(ErrorResponse.of("INTERNAL_ERROR", messageService.get("error.internal"), req.getRequestURI()));
     }
+
+    @org.springframework.web.bind.annotation.ExceptionHandler(com.cinema.presentation.security.ratelimit.LoginAttemptExceededException.class)
+    org.springframework.http.ProblemDetail handleLoginAttemptExceeded(com.cinema.presentation.security.ratelimit.LoginAttemptExceededException ex) {
+        return org.springframework.http.ProblemDetail.forStatusAndDetail(org.springframework.http.HttpStatus.TOO_MANY_REQUESTS, "Too many login attempts");
+    }
+
+    @org.springframework.web.bind.annotation.ExceptionHandler(org.springframework.security.core.AuthenticationException.class)
+    org.springframework.http.ProblemDetail handleAuthentication(org.springframework.security.core.AuthenticationException ex) {
+        return org.springframework.http.ProblemDetail.forStatusAndDetail(org.springframework.http.HttpStatus.UNAUTHORIZED, "Invalid credentials");
+    }
 }

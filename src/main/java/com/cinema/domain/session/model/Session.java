@@ -1,11 +1,12 @@
 package com.cinema.domain.session.model;
 
+import com.cinema.domain.shared.AggregateRoot;
 import com.cinema.domain.shared.vobj.Money;
 
 import java.time.Instant;
 import java.util.UUID;
 
-public class Session {
+public class Session extends AggregateRoot<UUID> {
     private final UUID id;
     private final UUID movieId;
     private final Long hallId;
@@ -21,6 +22,9 @@ public class Session {
         this.endTime = endTime;
         this.price = price;
     }
+
+    @Override
+    public UUID id() { return id; }
 
     public UUID getId() { return id; }
     public UUID getMovieId() { return movieId; }

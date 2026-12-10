@@ -33,7 +33,7 @@ public class RegisterUserCommandHandler implements CommandHandler<RegisterUserCo
         if (userRepository.findByEmail(command.email()).isPresent()) {
             throw new BusinessException(ErrorCodes.USER_ALREADY_EXISTS, "error.user.exists");
         }
-        User user = new User(UUID.randomUUID(), command.email(), passwordEncoderService.encode(command.password()), UserRole.CUSTOMER, Instant.now(), true);
+        User user = new User(UUID.randomUUID(), command.email(), passwordEncoderService.hash(command.password()), UserRole.CUSTOMER, Instant.now(), true);
         userRepository.save(user);
 
         // User + Customer are created in one transaction to guarantee consistency.

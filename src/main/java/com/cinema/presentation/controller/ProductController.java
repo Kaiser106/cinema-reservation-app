@@ -3,7 +3,7 @@ package com.cinema.presentation.controller;
 import com.cinema.application.features.product.commands.purchase.PurchaseProductCommand;
 import com.cinema.application.features.product.commands.purchase.PurchaseProductCommandHandler;
 import com.cinema.domain.product.repository.ProductRepository;
-import com.cinema.infrastructure.auth.SessionPrincipal;
+import com.cinema.infrastructure.security.SecurityUserDetails;
 import com.cinema.presentation.dto.request.product.PurchaseProductRequest;
 import com.cinema.presentation.dto.response.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
@@ -36,7 +36,7 @@ public class ProductController {
 
     @PostMapping("/purchase")
     public ApiResponse<Void> purchase(@Valid @RequestBody PurchaseProductRequest request, Authentication auth, HttpServletRequest req) {
-        SessionPrincipal p = (SessionPrincipal) auth.getPrincipal();
+        SecurityUserDetails p = (SecurityUserDetails) auth.getPrincipal();
         purchaseHandler.handle(new PurchaseProductCommand(p.userId(), request.productId(), request.quantity()));
         return ApiResponse.ok(null, req.getRequestURI());
     }

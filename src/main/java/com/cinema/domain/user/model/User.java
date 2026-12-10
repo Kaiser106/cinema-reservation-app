@@ -1,9 +1,10 @@
 package com.cinema.domain.user.model;
 
+import com.cinema.domain.shared.AggregateRoot;
 import java.time.Instant;
 import java.util.UUID;
 
-public class User {
+public class User extends AggregateRoot<UUID> {
     private final UUID id;
     private final String email;
     private final String passwordHash;
@@ -19,6 +20,9 @@ public class User {
         this.createdAt = createdAt;
         this.active = active;
     }
+
+    @Override
+    public UUID id() { return id; }
 
     public UUID getId() { return id; }
     public String getEmail() { return email; }

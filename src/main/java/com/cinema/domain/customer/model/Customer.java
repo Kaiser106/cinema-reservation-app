@@ -1,9 +1,10 @@
 package com.cinema.domain.customer.model;
 
+import com.cinema.domain.shared.AggregateRoot;
 import java.time.Instant;
 import java.util.UUID;
 
-public class Customer {
+public class Customer extends AggregateRoot<UUID> {
     private final UUID id;
     private final UUID userId;
     private final String fullName;
@@ -17,6 +18,9 @@ public class Customer {
         this.phone = phone;
         this.createdAt = createdAt;
     }
+
+    @Override
+    public UUID id() { return id; }
 
     public UUID getId() { return id; }
     public UUID getUserId() { return userId; }

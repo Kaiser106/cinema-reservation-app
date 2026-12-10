@@ -25,18 +25,6 @@ public class Reservation extends AggregateRoot<UUID> {
     private Money totalPrice;
     private final List<ReservationSeat> seats;
 
-    public Reservation(UUID id, UUID userId, UUID sessionId, Instant createdAt, Instant expiresAt) {
-        this.id = id;
-        this.userId = userId;
-        this.sessionId = sessionId;
-        this.createdAt = createdAt;
-        this.expiresAt = expiresAt;
-        this.status = ReservationStatus.PENDING;
-        this.totalPrice = Money.of(java.math.BigDecimal.ZERO);
-        this.seats = new ArrayList<>();
-        registerEvent(new ReservationCreatedEvent(id, userId, sessionId, Instant.now()));
-    }
-
     private Reservation(UUID id, UUID userId, UUID sessionId, Instant createdAt, Instant expiresAt,
                         ReservationStatus status, Money totalPrice, List<ReservationSeat> seats) {
         this.id = id;

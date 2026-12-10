@@ -1,14 +1,17 @@
 package com.cinema.payment;
 
-import com.cinema.application.payment.ProcessPaymentCommandHandler;
-import com.cinema.application.payment.commands.ProcessPaymentCommand;
-import com.cinema.application.port.*;
-import com.cinema.domain.repository.*;
-import com.cinema.application.reservation.ConfirmReservationCommandHandler;
-import com.cinema.domain.common.Money;
-import com.cinema.domain.payment.Payment;
-import com.cinema.domain.reservation.Reservation;
-import com.cinema.domain.reservation.ReservationSeat;
+import com.cinema.application.features.payment.commands.process.ProcessPaymentCommand;
+import com.cinema.application.features.payment.commands.process.ProcessPaymentCommandHandler;
+import com.cinema.application.features.payment.ports.PaymentGatewayPort;
+import com.cinema.application.features.reservation.commands.confirm.ConfirmReservationCommandHandler;
+import com.cinema.application.shared.ports.OutboxRepository;
+import com.cinema.domain.payment.model.Payment;
+import com.cinema.domain.payment.repository.PaymentRepository;
+import com.cinema.domain.reservation.model.Reservation;
+import com.cinema.domain.reservation.model.ReservationSeat;
+import com.cinema.domain.reservation.model.ReservationStatus;
+import com.cinema.domain.reservation.repository.ReservationRepository;
+import com.cinema.domain.shared.vobj.Money;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -17,6 +20,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -44,7 +48,16 @@ class PaymentIdempotencyTest {
         UUID reservationId = UUID.randomUUID();
         UUID existingPaymentId = UUID.randomUUID();
 
-        Reservation reservation = new Reservation(reservationId, userId, UUID.randomUUID(), Instant.now(), Instant.now().plusSeconds(1000));
+        Reservation reservation = Reservation.rehydrate(
+                reservationId,
+                userId,
+                UUID.randomUUID(),
+                Instant.now(),
+                Instant.now().plusSeconds(1000),
+                ReservationStatus.PENDING,
+                Money.of(BigDecimal.ZERO),
+                List.of()
+        );
         reservation.addSeat(new ReservationSeat(UUID.randomUUID(), 1L, reservation.getSessionId(), Money.of(new BigDecimal("50.00"))));
 
         when(reservationRepository.findById(reservationId)).thenReturn(Optional.of(reservation));

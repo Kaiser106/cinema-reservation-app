@@ -1,12 +1,14 @@
 package com.cinema.domain.payment;
 
-import com.cinema.domain.common.Money;
+import com.cinema.domain.payment.model.Payment;
+import com.cinema.domain.payment.model.PaymentStatus;
+import com.cinema.domain.shared.vobj.Money;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class PaymentTest {
     @Test

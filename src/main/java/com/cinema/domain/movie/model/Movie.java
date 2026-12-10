@@ -1,9 +1,10 @@
 package com.cinema.domain.movie.model;
 
+import com.cinema.domain.shared.AggregateRoot;
 import java.time.Instant;
 import java.util.UUID;
 
-public class Movie {
+public class Movie extends AggregateRoot<UUID> {
     private final UUID id;
     private final String title;
     private final int durationMinutes;
@@ -21,6 +22,9 @@ public class Movie {
         this.posterUrl = posterUrl;
         this.createdAt = createdAt;
     }
+
+    @Override
+    public UUID id() { return id; }
 
     public UUID getId() { return id; }
     public String getTitle() { return title; }

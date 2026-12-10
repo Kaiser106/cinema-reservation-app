@@ -2,7 +2,7 @@ package com.cinema.presentation.controller;
 
 import com.cinema.application.features.payment.commands.process.ProcessPaymentCommand;
 import com.cinema.application.features.payment.commands.process.ProcessPaymentCommandHandler;
-import com.cinema.infrastructure.auth.SessionPrincipal;
+import com.cinema.infrastructure.security.SecurityUserDetails;
 import com.cinema.presentation.dto.request.payment.ProcessPaymentRequest;
 import com.cinema.presentation.dto.response.ApiResponse;
 import com.cinema.presentation.interceptor.IdempotencyInterceptor;
@@ -28,7 +28,7 @@ public class PaymentController {
                                                @RequestAttribute(IdempotencyInterceptor.ATTRIBUTE) String idempotencyKey,
                                                Authentication auth,
                                                HttpServletRequest req) {
-        SessionPrincipal p = (SessionPrincipal) auth.getPrincipal();
+        SecurityUserDetails p = (SecurityUserDetails) auth.getPrincipal();
         UUID paymentId = processPaymentCommandHandler.handle(new ProcessPaymentCommand(request.reservationId(), p.userId(), request.amount(), request.paymentMethod(), idempotencyKey));
         return ApiResponse.ok(Map.of("paymentId", paymentId), req.getRequestURI());
     }
